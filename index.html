@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Happy New Year ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+<div id="app"></div>
+<div id="err" hidden></div>
+
+<div id="capTop" class="cap cap-top" aria-live="polite"></div>
+<div id="capBottom" class="cap cap-bottom" aria-live="polite"></div>
+
+<button id="replay" hidden>Replay</button>
+
+<script type="module" src="js/main.js"></script>
+<script>
+  (function () {
+    var box = document.getElementById('err');
+    function show(msg) { box.hidden = false; box.textContent = msg; }
+    window.addEventListener('error', function (e) { show('Error: ' + (e.message || 'script failed to load')); });
+    window.addEventListener('unhandledrejection', function (e) { show('Error: ' + (e.reason && e.reason.message || e.reason)); });
+    setTimeout(function () { if (!window.__loaded) show('three.js failed to load. Check your internet connection and open this via a local server (IntelliJ browser icon) or Netlify, not file://.'); }, 7000);
+  })();
+</script>
+</body>
+</html>
